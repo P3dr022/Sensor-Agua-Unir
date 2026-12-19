@@ -7,8 +7,8 @@
 **Orientador:** Marcello Batista Ribeiro  
 **Discente:** Pedro Henrique Sampaio do Nascimento  
 **Período do projeto:** 19/07/2026 a 31/08/2027  
-**Última atualização:** 17/11/2026  
-**Versão da documentação:** 0.1
+**Última atualização:** 19/12/2026  
+**Versão da documentação:** 0.2
 
 ---
 
@@ -56,12 +56,12 @@ A correspondência entre estados elétricos HIGH/LOW e presença de água dever�
 
 | Componente | Definição | Situação |
 |---|---|---|
-| Sistema operacional | Windows | Informado |
-| Placa | ESP32 | Disponibilidade informada |
-| Modelo exato | Não identificado | Pendente |
+| Sistema operacional | Ubuntu | Validado no teste inicial |
+| Placa | ESP32 DevKit de 30 pinos (formato identificado visualmente) | Testada |
+| Chip | ESP32-D0WD-V3, revisão 3.1 | Identificado pelo esptool |
 | Linguagem | C++ | Definida |
-| Framework | Arduino | Planejado |
-| IDE | Arduino IDE 2 | Instalação a confirmar |
+| Framework | Arduino-ESP32 4.0.0 | Instalado e validado |
+| Ferramenta de gravação | Arduino CLI 1.6.1 | Validada |
 | Monitoramento | Blynk | Planejado |
 | Versionamento | Git/GitHub | Repositório existente |
 
@@ -148,11 +148,32 @@ Ainda não informado.
 - Mensagens do Monitor Serial.
 - Eventuais erros ou dificuldades.
 
+### Registro 003 — Primeiro teste físico no Ubuntu
+
+**Data:** 19/12/2026  
+**Status:** Aprovado.
+
+A placa foi reconhecida pelo Ubuntu como Silicon Labs CP210x (USB `10c4:ea60`), com porta `/dev/ttyUSB0`. Após inclusão do usuário no grupo `dialout`, o acesso de leitura e escrita foi confirmado. O pacote Arduino-ESP32 4.0.0 e Arduino CLI 1.6.1 foram instalados.
+
+O firmware inicial foi compilado para `esp32:esp32:esp32` (ESP32 Dev Module), com upload a 115200 baud. O esptool 5.3.1 identificou o chip ESP32-D0WD-V3 (revisão 3.1), gravou o firmware e verificou o hash dos dados. A compilação indicou 288637 bytes de memória de programa (22%) e 23208 bytes de memória dinâmica (7%).
+
+O teste serial foi realizado a 115200 baud com leitura em Python (pySerial 3.5). A captura registrou quatro mensagens consecutivas:
+
+```text
+ESP32 funcionando | Tempo: 2 segundos
+ESP32 funcionando | Tempo: 4 segundos
+ESP32 funcionando | Tempo: 6 segundos
+ESP32 funcionando | Tempo: 8 segundos
+```
+
+O primeiro critério de validação foi atendido. Próxima etapa: gravar a simulação dos quatro sensores e conferir as cinco faixas discretas de nível.
+
+
 ## 5. Planejamento das próximas implementações
 
 | ID | Atividade | Situação |
 |---|---|---|
-| DEV-001 | Testar comunicação serial | A confirmar |
+| DEV-001 | Testar comunicação serial | Concluída em 19/12/2026 |
 | DEV-002 | Implementar quatro sensores simulados | Planejada |
 | DEV-003 | Criar módulo de interpretação do nível | Planejada |
 | DEV-004 | Validar combinações dos sensores | Planejada |
@@ -180,6 +201,7 @@ Cada experimento deverá registrar metodologia, condições, número de amostras
 
 
 | 17/11/2026 | 0.1 | Criação do diário técnico e registro do planejamento inicial |
+| 19/12/2026 | 0.2 | Ambiente Ubuntu e primeiro teste físico aprovado |
 
 ---
 
